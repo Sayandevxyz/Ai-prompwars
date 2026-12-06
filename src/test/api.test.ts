@@ -45,6 +45,12 @@ describe('ScamShield Backend Validators & AI Services', () => {
       'en'
     );
     expect(result.riskScore).toBeGreaterThanOrEqual(70);
+    if (!Array.isArray(result.redFlags)) {
+      throw new Error('Expected redFlags to be an array');
+    }
+    if (!Array.isArray(result.actionableGuidance)) {
+      throw new Error('Expected actionableGuidance to be an array');
+    }
     expect(result.redFlags.length).toBeGreaterThan(0);
     expect(result.actionableGuidance.length).toBeGreaterThan(0);
   });
