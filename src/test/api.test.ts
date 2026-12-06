@@ -45,14 +45,16 @@ describe('ScamShield Backend Validators & AI Services', () => {
       'en'
     );
     expect(result.riskScore).toBeGreaterThanOrEqual(70);
-    if (!Array.isArray(result.redFlags)) {
+    const redFlags = result.redFlags;
+    const actionableGuidance = result.actionableGuidance;
+    if (!Array.isArray(redFlags)) {
       throw new Error('Expected redFlags to be an array');
     }
-    if (!Array.isArray(result.actionableGuidance)) {
+    if (!Array.isArray(actionableGuidance)) {
       throw new Error('Expected actionableGuidance to be an array');
     }
-    expect(result.redFlags.length).toBeGreaterThan(0);
-    expect(result.actionableGuidance.length).toBeGreaterThan(0);
+    expect(redFlags.length).toBeGreaterThan(0);
+    expect(actionableGuidance.length).toBeGreaterThan(0);
   });
 
   it('returns forensic URL inspection report for spoofed link', async () => {
